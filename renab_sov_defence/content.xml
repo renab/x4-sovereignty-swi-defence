@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<content id="renab_sov_defence" name="Sector Sovereignty - SWI Defence Companion" author="Renab" version="011" date="2026-12-17" save="false" description="Requests missing station officers and native build-storage retrofits for invited defence platforms. Live mode enabled by default.">
+  <dependency version="800"/>
+  <dependency id="ws_3693730355" version="111" optional="false" name="Sector Sovereignty"/>
+  <dependency id="SW Interworlds" version="091" optional="false" name="SW Interworlds"/>
+</content>
+

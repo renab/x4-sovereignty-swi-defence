@@ -1,0 +1,350 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mdscript name="Renab_SovDefence">
+  <cues>
+    <!-- One static root. Its due times and work list survive game loads. -->
+    <cue name="Controller" namespace="static">
+      <actions>
+        <set_value name="$since" exact="player.age"/>
+        <set_value name="$due" exact="player.age + 60s"/>
+        <set_value name="$todo" exact="[]"/>
+        <set_value name="$records" exact="table[]"/>
+        <set_value name="$jobs" exact="table[]"/>
+        <set_value name="$completed" exact="table[]"/>
+        <set_value name="$reports" exact="table[]"/>
+        <set_value name="$shape" exact="[macro.defence_arg_claim_01_macro, macro.struct_arg_base_01_macro, macro.struct_arg_base_01_macro, macro.struct_arg_base_01_macro, macro.struct_arg_base_01_macro, macro.defence_arg_disc_01_macro, macro.defence_arg_tube_01_macro, macro.defence_arg_tube_01_macro, macro.defence_arg_disc_01_macro, macro.defence_arg_tube_01_macro, macro.defence_arg_tube_01_macro, macro.pier_arg_harbor_04_macro, macro.dockarea_arg_m_station_01_macro, macro.defence_arg_tube_01_macro, macro.radar_arg_dish_01_macro, macro.defence_arg_disc_01_macro, macro.defence_arg_tube_01_macro, macro.defence_arg_tube_01_macro]"/>
+        <set_value name="$shapes" exact="table[]"/>
+        <set_value name="$shapes.{'$arg_defence'}" exact="$shape"/>
+        <set_value name="$shapes.{'$spl_defence'}" exact="[macro.defence_spl_claim_01_macro, macro.defence_spl_tube_01_macro, macro.defence_spl_disc_01_macro, macro.defence_spl_tube_01_macro, macro.defence_spl_disc_01_macro, macro.dockarea_arg_m_station_01_macro, macro.defence_spl_tube_01_macro, macro.pier_spl_harbor_02_macro, macro.struct_spl_vertical_02_macro, macro.struct_spl_vertical_02_macro, macro.struct_spl_cross_01_macro, macro.radar_arg_dish_01_macro, macro.defence_spl_tube_01_macro, macro.defence_spl_tube_01_macro, macro.defence_spl_tube_01_macro, macro.defence_spl_tube_01_macro, macro.defence_spl_tube_01_macro, macro.defence_spl_tube_01_macro, macro.struct_gen_observationdeck_03_macro]"/>
+        <set_value name="$shapes.{'$imperial_defence'}" exact="[macro.defence_imp_claim_ring_macro, macro.dockarea_imp_m_tradestation_macro, macro.struct_imp_base_02_macro, macro.pier_imp_harbor_macro, macro.dockarea_imp_m_tradestation_macro, macro.struct_imp_base_02_macro, macro.struct_imp_base_02_macro, macro.defence_imp_disc_01_macro, macro.defence_imp_disc_01_macro, macro.defence_imp_tube_01_macro, macro.defence_imp_tube_01_macro, macro.defence_imp_tube_01_macro, macro.defence_imp_tube_01_macro, macro.struct_imp_base_02_macro, macro.struct_imp_base_02_macro, macro.struct_imp_base_02_macro, macro.defence_imp_disc_01_macro, macro.defence_imp_disc_01_macro, macro.defence_imp_tube_01_macro, macro.defence_imp_tube_01_macro, macro.defence_imp_tube_01_macro, macro.defence_imp_tube_01_macro, macro.pier_imp_harbor_macro, macro.defence_imp_disc_01_macro, macro.defence_imp_disc_01_macro, macro.defence_imp_disc_01_macro, macro.defence_imp_tube_01_macro, macro.defence_imp_tube_01_macro, macro.defence_imp_disc_01_macro, macro.defence_imp_tube_01_macro, macro.defence_imp_tube_01_macro, macro.defence_imp_disc_01_macro, macro.defence_imp_tube_01_macro, macro.defence_imp_tube_01_macro]"/>
+        <set_value name="$shapes.{'$sith_outpost'}" exact="[macro.defence_imp_claim_02_macro, macro.dockarea_imp_m_station_01_hightech_macro, macro.struct_imp_base_03_macro, macro.defence_imp_tube_01_macro, macro.defence_imp_tube_01_macro, macro.defence_imp_disc_01_macro, macro.struct_imp_base_03_macro, macro.defence_imp_tube_01_macro, macro.defence_imp_tube_01_macro, macro.defence_imp_disc_01_macro, macro.struct_imp_base_03_macro, macro.defence_imp_tube_01_macro, macro.defence_imp_tube_01_macro, macro.defence_imp_disc_01_macro, macro.struct_imp_base_03_macro, macro.defence_imp_tube_01_macro, macro.defence_imp_tube_01_macro, macro.defence_imp_disc_01_macro, macro.struct_imp_vertical_02_macro, macro.struct_imp_vertical_02_macro, macro.pier_imp_harbor_04_macro, macro.storage_imp_m_container_01_macro, macro.prod_imp_energycells_macro, macro.prod_sith_computronicsubstrate_macro, macro.prod_sith_metallicmicrolattice_macro, macro.prod_sith_siliconcarbide_macro, macro.defence_imp_disc_01_macro, macro.defence_imp_tube_01_macro, macro.defence_imp_tube_01_macro, macro.defence_imp_tube_01_macro, macro.storage_imp_m_container_01_macro, macro.defence_imp_tube_01_macro, macro.defence_imp_tube_01_macro, macro.defence_imp_tube_01_macro, macro.defence_imp_tube_01_macro, macro.defence_imp_disc_01_macro, macro.storage_imp_l_solid_01_macro, macro.storage_imp_l_liquid_01_macro, macro.prod_sith_mre_macro, macro.prod_sith_proteinpaste_macro, macro.storage_imp_m_container_01_macro, macro.prod_sith_proteinpaste_macro, macro.defence_imp_tube_01_macro, macro.defence_imp_tube_01_macro, macro.defence_imp_tube_01_macro, macro.defence_imp_tube_01_macro, macro.prod_imp_energycells_macro, macro.defence_imp_disc_01_macro, macro.defence_imp_tube_01_macro, macro.defence_imp_tube_01_macro, macro.defence_imp_tube_01_macro, macro.defence_imp_disc_01_macro, macro.storage_imp_m_solid_01_macro, macro.storage_imp_m_container_01_macro, macro.prod_sith_shipsupplies_macro, macro.pier_imp_harbor_02_macro, macro.pier_imp_harbor_02_macro, macro.pier_imp_harbor_02_macro, macro.pier_imp_harbor_02_macro]"/>
+        <set_value name="$shapes.{'$nrl_def'}" exact="[macro.defence_arg_claim_01_macro, macro.defence_arg_tube_01_macro, macro.dockarea_arg_m_station_01_lowtech_macro, macro.pier_arg_harbor_02_macro, macro.defence_arg_tube_01_macro, macro.defence_arg_tube_01_macro, macro.defence_arg_disc_01_macro, macro.defence_arg_tube_01_macro, macro.defence_arg_tube_01_macro, macro.defence_arg_tube_01_macro, macro.defence_arg_disc_01_macro, macro.defence_arg_tube_01_macro, macro.defence_arg_tube_01_macro, macro.defence_arg_tube_01_macro, macro.defence_arg_disc_01_macro, macro.defence_arg_tube_01_macro, macro.defence_arg_tube_01_macro, macro.defence_arg_tube_01_macro, macro.defence_arg_tube_01_macro, macro.defence_arg_tube_01_macro, macro.defence_arg_tube_01_macro, macro.defence_arg_tube_01_macro]"/>
+        <set_value name="$shapes.{'$csa_def'}" exact="[macro.defence_arg_claim_01_macro, macro.defence_arg_tube_01_macro, macro.defence_arg_tube_01_macro, macro.defence_arg_tube_01_macro, macro.defence_arg_tube_01_macro, macro.dockarea_arg_m_station_01_lowtech_macro, macro.pier_arg_harbor_02_macro, macro.defence_arg_disc_01_macro, macro.defence_arg_disc_01_macro, macro.defence_arg_disc_01_macro, macro.defence_arg_tube_01_macro, macro.defence_arg_tube_01_macro, macro.defence_arg_tube_01_macro, macro.defence_arg_tube_01_macro, macro.defence_arg_tube_01_macro, macro.defence_arg_tube_01_macro, macro.defence_arg_tube_01_macro, macro.defence_arg_tube_01_macro, macro.defence_arg_tube_01_macro]"/>
+        <set_value name="$shapes.{'$man_def'}" exact="[macro.defence_man_claim_01_macro, macro.dockarea_arg_m_station_02_macro, macro.defence_arg_tube_01_macro, macro.defence_arg_tube_01_macro, macro.defence_arg_tube_01_macro, macro.defence_arg_tube_01_macro, macro.defence_arg_disc_01_macro, macro.defence_arg_disc_01_macro, macro.defence_arg_disc_01_macro, macro.defence_arg_disc_01_macro, macro.defence_arg_tube_01_macro, macro.defence_arg_tube_01_macro, macro.defence_arg_tube_01_macro, macro.defence_arg_tube_01_macro, macro.defence_arg_tube_01_macro, macro.defence_arg_tube_01_macro, macro.defence_arg_tube_01_macro, macro.defence_arg_tube_01_macro, macro.defence_arg_tube_01_macro, macro.defence_arg_tube_01_macro, macro.defence_arg_tube_01_macro, macro.defence_arg_tube_01_macro, macro.defence_arg_tube_01_macro, macro.defence_arg_tube_01_macro, macro.defence_arg_tube_01_macro, macro.defence_arg_tube_01_macro]"/>
+        <set_value name="$shapes.{'$hap_def'}" exact="[macro.defence_hap_claim_01_macro, macro.dockarea_arg_m_station_01_lowtech_macro, macro.defence_arg_tube_01_macro, macro.defence_arg_tube_01_macro, macro.struct_hap_cross_03_macro, macro.defence_imp_tube_01_macro, macro.defence_imp_tube_01_macro, macro.defence_imp_tube_01_macro, macro.defence_imp_tube_01_macro, macro.defence_arg_tube_01_macro, macro.defence_arg_tube_01_macro, macro.struct_hap_cross_03_macro, macro.defence_imp_tube_01_macro, macro.defence_imp_tube_01_macro, macro.defence_imp_tube_01_macro, macro.defence_imp_tube_01_macro, macro.defence_arg_tube_01_macro, macro.defence_arg_tube_01_macro, macro.struct_hap_cross_03_macro, macro.defence_imp_tube_01_macro, macro.defence_imp_tube_01_macro, macro.defence_imp_tube_01_macro, macro.defence_imp_tube_01_macro, macro.defence_arg_disc_01_macro]"/>
+        <set_value name="$shapes.{'$anoat_def'}" exact="[macro.defence_tel_claim_01_macro, macro.defence_arg_tube_01_macro, macro.defence_arg_tube_01_macro, macro.defence_arg_tube_01_macro, macro.defence_arg_tube_01_macro, macro.defence_arg_disc_01_macro, macro.defence_arg_tube_01_macro, macro.defence_arg_tube_01_macro, macro.defence_arg_disc_01_macro, macro.defence_arg_disc_01_macro, macro.defence_arg_tube_01_macro, macro.pier_arg_harbor_02_macro, macro.dockarea_arg_m_station_01_lowtech_macro, macro.defence_arg_tube_01_macro, macro.defence_arg_tube_01_macro, macro.defence_arg_tube_01_macro, macro.defence_arg_tube_01_macro]"/>
+        <set_value name="$shapes.{'$hutt_def'}" exact="[macro.defence_tel_claim_01_macro, macro.defence_arg_tube_01_macro, macro.defence_arg_tube_01_macro, macro.defence_arg_tube_01_macro, macro.dockarea_arg_m_station_01_lowtech_macro, macro.pier_arg_harbor_02_macro, macro.defence_arg_tube_01_macro, macro.defence_arg_tube_01_macro, macro.defence_arg_tube_01_macro, macro.defence_arg_disc_01_macro, macro.defence_arg_tube_01_macro, macro.defence_arg_tube_01_macro, macro.defence_arg_tube_01_macro, macro.defence_arg_tube_01_macro, macro.defence_arg_tube_01_macro, macro.defence_arg_tube_01_macro, macro.defence_arg_disc_01_macro, macro.defence_arg_disc_01_macro]"/>
+        <run_actions ref="Configure"/>
+      </actions>
+      <cues>
+        <cue name="OnLoad" instantiate="true">
+          <conditions><event_game_loaded/></conditions>
+          <actions><run_actions ref="Configure"/><set_value name="Controller.$due" exact="[Controller.$due, player.age + 60s].min"/></actions>
+        </cue>
+        <cue name="Tick" instantiate="true" checkinterval="5s">
+          <conditions>
+            <check_value value="Controller.$todo.count or player.age ge Controller.$due or (global.$RenabWake? and player.age ge global.$RenabWake)"/>
+          </conditions>
+          <actions>
+            <!-- Configuration. Times are simulation time. -->
+
+            <set_value name="$interval" exact="1800s"/>
+            <do_if value="not Controller.$todo.count">
+              <set_value name="Controller.$due" exact="player.age + [$interval, 60s].max"/>
+              <do_if value="global.$RenabWake? and player.age ge global.$RenabWake">
+                <remove_value name="global.$RenabWake"/>
+              </do_if>
+              <do_if value="global.$SovInvitedFactions?">
+                <set_value name="Controller.$todo" exact="global.$SovInvitedFactions.keys.list"/>
+              </do_if>
+            </do_if>
+            <do_if value="Controller.$todo.count">
+              <set_value name="$sector" exact="Controller.$todo.{1}"/>
+              <remove_value name="Controller.$todo.{1}"/>
+              <do_if value="$sector.exists and $sector.owner == faction.player and global.$SovInvitedFactions? and global.$SovInvitedFactions.{$sector}? and (not global.$SovPendingInvites? or not global.$SovPendingInvites.{$sector}?)">
+                <run_actions ref="Inspect">
+                  <param name="sector" value="$sector"/>
+                  <param name="owner" value="global.$SovInvitedFactions.{$sector}"/>
+                  <param name="dry" value="Controller.$diagnostic"/>
+                </run_actions>
+              </do_if>
+            </do_if>
+          </actions>
+        </cue>
+      </cues>
+    </cue>
+    <library name="Configure" purpose="run_actions">
+      <actions>
+        <!-- Configuration refreshed on load. Only live mode selects a different future layout. -->
+        <set_value name="Controller.$diagnostic" exact="false"/>
+        <!-- Configure runs on load even when upgrading an existing 0.10 controller. -->
+        <do_if value="not Controller.$staffDue?">
+          <set_value name="Controller.$staffDue" exact="table[]"/>
+        </do_if>
+        <set_value name="global.$RenabPlans" exact="table[]"/>
+        <do_if value="not Controller.$diagnostic and player.gameversion == 800">
+          <set_value name="global.$RenabPlans.{faction.galempire}" exact="'imperial_defence'"/>
+          <set_value name="global.$RenabPlans.{faction.ascendancy}" exact="'imperial_defence'"/>
+          <set_value name="global.$RenabPlans.{faction.sienar}" exact="'imperial_defence'"/>
+          <set_value name="global.$RenabPlans.{faction.sith}" exact="'sith_outpost'"/>
+          <set_value name="global.$RenabPlans.{faction.newrepublic}" exact="'nrl_def'"/>
+          <set_value name="global.$RenabPlans.{faction.corporate}" exact="'csa_def'"/>
+          <set_value name="global.$RenabPlans.{faction.kamino}" exact="'csa_def'"/>
+          <set_value name="global.$RenabPlans.{faction.anoat}" exact="'anoat_def'"/>
+          <set_value name="global.$RenabPlans.{faction.huttcartel}" exact="'hutt_def'"/>
+          <set_value name="global.$RenabPlans.{faction.mandodw}" exact="'man_def'"/>
+          <set_value name="global.$RenabPlans.{faction.hapes}" exact="'hap_def'"/>
+          <set_value name="global.$RenabPlans.{faction.commerceguild}" exact="'arg_defence'"/>
+          <set_value name="global.$RenabPlans.{faction.rendili}" exact="'arg_defence'"/>
+          <set_value name="global.$RenabPlans.{faction.incom}" exact="'arg_defence'"/>
+          <set_value name="global.$RenabPlans.{faction.transgalmeg}" exact="'arg_defence'"/>
+          <set_value name="global.$RenabPlans.{faction.moncal}" exact="'arg_defence'"/>
+          <set_value name="global.$RenabPlans.{faction.bountyhunters}" exact="'arg_defence'"/>
+          <set_value name="global.$RenabPlans.{faction.miningguild}" exact="'arg_defence'"/>
+          <set_value name="global.$RenabPlans.{faction.corellia}" exact="'arg_defence'"/>
+          <set_value name="global.$RenabPlans.{faction.hoersh}" exact="'arg_defence'"/>
+        </do_if>
+      </actions>
+    </library>
+    <library name="Inspect" purpose="run_actions">
+      <params><param name="sector"/><param name="owner"/><param name="dry"/></params>
+      <actions>
+        <do_if value="$owner == null or $owner == faction.player or $owner == faction.ownerless or player.gameversion != 800">
+          <debug_text filter="error" text="'[Renab] %s %s unsupported owner or game version, skipped'.[$sector.knownname,$owner]"/>
+          <return/>
+        </do_if>
+        <set_value name="$plan" exact="if $owner.primaryrace.id == 'split' then 'spl_defence' else if $owner.primaryrace.id == 'terran' then 'ter_defence' else if $owner.primaryrace.id == 'boron' then 'bor_defence' else 'arg_defence'"/>
+        <do_if value="global.$RenabInvitations? and global.$RenabInvitations.{$sector}?">
+          <set_value name="$plan" exact="global.$RenabInvitations.{$sector}.$plan"/>
+        </do_if>
+        <do_if value="not Controller.$shapes.{'$' + $plan}?">
+          <debug_text filter="error" text="'[Renab] %s %s unsupported layout %s'.[$sector.knownname,$owner,$plan]"/>
+          <return/>
+        </do_if>
+        <set_value name="$expected" exact="Controller.$shapes.{'$' + $plan}"/>
+        <set_value name="$matches" exact="[]"/>
+        <find_station name="$stations" space="$sector" owner="$owner" multiple="true" checkoperational="false"/>
+        <do_for_each name="$s" in="$stations">
+          <set_value name="$seq" exact="$s.constructionsequence"/>
+          <do_if value="$s.macro == macro.station_gen_factory_base_01_macro and $seq != null and $seq.count == $expected.count">
+            <set_value name="$ok" exact="true"/>
+            <do_all exact="$seq.count" counter="$i">
+              <do_if value="$seq.{$i}.macro != $expected.{$i}">
+                <set_value name="$ok" exact="false"/>
+              </do_if>
+            </do_all>
+            <do_if value="$ok"><append_to_list name="$matches" exact="$s"/></do_if>
+          </do_if>
+        </do_for_each>
+        <do_if value="$matches.count != 1">
+          <do_if value="not $matches.count">
+            <debug_text filter="error" text="'[Renab] %s %s no matching %s. Check layout, ownership and invitation hook.'.[$sector.knownname,$owner,$plan]"/>
+          </do_if>
+          <do_for_each name="$candidate" in="$matches">
+            <debug_text filter="error" text="'[Renab] %s %s %s ambiguous plan, skipped'.[$sector.knownname,$candidate.idcode,$owner]"/>
+          </do_for_each>
+          <return/>
+        </do_if>
+        <set_value name="$st" exact="$matches.{1}"/>
+        <do_if value="global.$RenabInvitations? and global.$RenabInvitations.{$sector}?">
+          <set_value name="$r" exact="global.$RenabInvitations.{$sector}"/>
+          <do_if value="$r.$station != $st or $r.$sector != $sector or $r.$owner != $owner or $r.$plan != $plan or player.age lt $r.$after"><return/></do_if>
+        </do_if>
+        <do_else>
+          <do_if value="$st.spawntime le 0s"><return/></do_if>
+          <do_if value="$st.spawntime ge Controller.$since">
+            <debug_text filter="error" text="'[Renab] %s %s %s missing invitation hook. Check sector_sovereignty 1.11 and folder name. Skipped.'.[$sector.knownname,$st.idcode,$owner]"/>
+            <return/>
+          </do_if>
+          <do_if value="$st.buildstorage.exists and $st.buildstorage.spawntime != $st.spawntime">
+            <debug_text filter="error" text="'[Renab] %s %s %s storage creation mismatch, skipped'.[$sector.knownname,$st.idcode,$owner]"/>
+            <return/>
+          </do_if>
+          <do_if value="not Controller.$records.{$sector}?">
+            <set_value name="Controller.$records.{$sector}" exact="table[$station=$st, $sector=$sector, $owner=$owner, $plan=$plan]"/>
+          </do_if>
+          <do_if value="Controller.$records.{$sector}.$station != $st or Controller.$records.{$sector}.$owner != $owner or Controller.$records.{$sector}.$plan != $plan"><return/></do_if>
+        </do_else>
+        <do_if value="not $st.isoperational or $st.isscheduledfordeconstruction or $st.trueowner != $owner or $st.owner != $owner or $st.sector != $sector or $sector.owner != faction.player or global.$SovInvitedFactions.{$sector} != $owner"><return/></do_if>
+        <set_value name="$seq" exact="$st.plannedconstruction.sequence"/>
+        <set_value name="$bs" exact="$st.buildstorage"/>
+        <set_value name="$recent" exact="$st.lastattacktime ge 0s and player.age - $st.lastattacktime lt 300s"/>
+        <set_value name="$wrecks" exact="0"/>
+        <set_value name="$status" exact="'detected'"/>
+        <set_value name="$busy" exact="$st.hasplannedconstruction or $st.build.exists"/>
+        <do_if value="$bs.exists">
+          <set_value name="$busy" exact="$busy or $bs.builds.queued.count or $bs.builds.inprogress.count or $bs.builds.todelete.count or ($bs.buildmodule.exists and $bs.buildmodule.isbusy)"/>
+        </do_if>
+        <do_if value="Controller.$jobs.{$st}? and Controller.$jobs.{$st}.$build.exists">
+          <set_value name="$busy" exact="true"/>
+        </do_if>
+        <do_if value="$busy">
+          <do_if value="Controller.$jobs.{$st}? and Controller.$jobs.{$st}.$absence?">
+            <remove_value name="Controller.$jobs.{$st}.$absence"/>
+          </do_if>
+          <set_value name="$status" exact="'pending construction'"/>
+          <do_if value="$bs.exists">
+            <find_buy_offer buyer="$bs" result="$offers" multiple="true"/>
+            <do_for_each name="$offer" in="$offers">
+              <set_value name="$status" exact="$status + ' awaiting resources ' + $offer.ware + ' x' + $offer.amount"/>
+            </do_for_each>
+          </do_if>
+        </do_if>
+        <do_elseif value="not $bs.isoperational or $bs.base != $st or $bs.owner != $owner or not $bs.buildmodule.exists or $st.hullpercentage lt 100 or $recent">
+          <set_value name="$status" exact="'defer combat, damage or storage'"/>
+        </do_elseif>
+        <set_value name="$guns" exact="0"/>
+        <set_value name="$shields" exact="0"/>
+        <set_value name="$targets" exact="[]"/>
+        <set_value name="$total" exact="0"/>
+        <set_value name="$full" exact="0"/>
+        <set_value name="$current" exact="$st.constructionsequence"/>
+        <find_object_component object="$st" name="$parts" class="[class.turret,class.missileturret,class.shieldgenerator]" checkoperational="false" recursive="false" multiple="true"/>
+        <do_all exact="$current.count" counter="$i">
+          <set_value name="$m" exact="$st.planmodule.{$current.{$i}.id}"/>
+          <do_if value="$m.exists and $m.iswreck"><set_value name="$wrecks" operation="add"/></do_if>
+          <do_if value="$m.exists and $m.lastattacktime ge 0s and player.age - $m.lastattacktime lt 300s">
+            <set_value name="$recent" exact="true"/>
+          </do_if>
+          <do_if value="not $m.isoperational or $m.macro != $current.{$i}.macro or $m.hullpercentage lt 100 or ($m.lastattacktime ge 0s and player.age - $m.lastattacktime lt 300s)">
+            <do_if value="not $busy"><set_value name="$status" exact="'defer damaged or incomplete plan'"/></do_if>
+          </do_if>
+          <do_if value="[macro.defence_arg_disc_01_macro, macro.defence_arg_tube_01_macro, macro.defence_imp_disc_01_macro, macro.defence_imp_tube_01_macro, macro.defence_imp_claim_ring_macro, macro.defence_spl_disc_01_macro, macro.defence_spl_tube_01_macro].indexof.{$current.{$i}.macro}">
+            <set_value name="$total" operation="add"/>
+            <set_value name="$special" exact="$plan == 'spl_defence' or $current.{$i}.macro == macro.defence_imp_claim_ring_macro"/>
+            <set_value name="$fixed" exact="$owner == faction.hapes and [macro.defence_arg_tube_01_macro,macro.defence_arg_disc_01_macro].indexof.{$current.{$i}.macro}"/>
+            <set_value name="$present" exact="0"/>
+            <set_value name="$counts" exact="[0,0,0,0]"/>
+            <set_value name="$reference" exact="true"/>
+            <do_for_each name="$p" in="$parts">
+              <do_if value="$p.parent == $m">
+                <set_value name="$present" operation="add"/>
+                <do_if value="not $fixed"><set_value name="$reference" exact="false"/></do_if>
+                <do_if value="not $p.isoperational or $p.hullpercentage lt 100 or (not $special and $p.grouptag != tag.group05 and $p.grouptag != tag.pd)">
+                  <set_value name="$reference" exact="false"/>
+                  <do_if value="not $busy"><set_value name="$status" exact="'defer damage or unknown mount'"/></do_if>
+                </do_if>
+                <do_if value="$p.isclass.shieldgenerator">
+                  <set_value name="$k" exact="if $p.grouptag == tag.group05 then 3 else 4"/>
+                  <do_if value="$p.macro != macro.shield_m_cec500x_02_macro"><set_value name="$reference" exact="false"/></do_if>
+                  <do_if value="$p.isoperational"><set_value name="$shields" operation="add"/></do_if>
+                </do_if>
+                <do_else>
+                  <set_value name="$k" exact="if $p.grouptag == tag.group05 then 1 else 2"/>
+                  <do_if value="($k == 1 and $p.macro != macro.turret_l_station_orange_macro) or ($k == 2 and $p.macro != macro.turret_m_quadlaser_orange_02_macro)"><set_value name="$reference" exact="false"/></do_if>
+                  <do_if value="$p.isoperational"><set_value name="$guns" operation="add"/></do_if>
+                </do_else>
+                <set_value name="$counts.{$k}" operation="add"/>
+              </do_if>
+            </do_for_each>
+            <do_if value="not $special and $counts.{1} == 2 and $counts.{2} == 4 and $counts.{3} == 4 and $counts.{4} == 2">
+              <set_value name="$full" operation="add"/>
+            </do_if>
+            <do_elseif value="$special and $present and $current.{$i}.loadout != null and $current.{$i}.loadout.wares.count">
+              <do_if value="not $busy and $status == 'detected'"><set_value name="$status" exact="'preserve special groups, verify separately'"/></do_if>
+            </do_elseif>
+            <do_elseif value="$reference and ($current.{$i}.loadout == null or not $current.{$i}.loadout.wares.count) and ($counts.{1} == 0 or $counts.{1} == 2) and ($counts.{2} == 0 or $counts.{2} == 4) and ($counts.{3} == 0 or $counts.{3} == 4) and ($counts.{4} == 0 or $counts.{4} == 2)">
+              <append_to_list name="$targets" exact="$i"/>
+            </do_elseif>
+            <do_elseif value="not $busy and $status == 'detected'">
+              <set_value name="$status" exact="'defer existing intent, partial group or alternate fit'"/>
+            </do_elseif>
+          </do_if>
+        </do_all>
+        <!-- A wreck must not block the engineer who can order its reconstruction.
+             InitUniverse checks each vacancy. Never run full station initialization. -->
+        <do_if value="not $st.engineer.exists or not $st.defencenpc.exists">
+          <do_if value="$dry">
+            <set_value name="$status" exact="'missing officers, diagnostic only'"/>
+          </do_if>
+          <do_elseif value="$recent">
+            <set_value name="$status" exact="'defer staffing during combat'"/>
+          </do_elseif>
+          <do_elseif value="Controller.$staffDue.{$st}? and player.age lt Controller.$staffDue.{$st}">
+            <set_value name="$status" exact="'officer vacancies remain, awaiting retry'"/>
+          </do_elseif>
+          <do_else>
+            <signal_objects object="player.galaxy" param="'replace station controlentities'" param2="$st"/>
+            <set_value name="Controller.$staffDue.{$st}" exact="player.age + 1800s"/>
+            <set_value name="Controller.$due" exact="[Controller.$due, player.age + 150s].min"/>
+            <set_value name="$status" exact="'requested vacant posts, equipment deferred'"/>
+          </do_else>
+        </do_if>
+        <do_else>
+          <do_if value="Controller.$staffDue.{$st}?"><remove_value name="Controller.$staffDue.{$st}"/></do_if>
+          <do_if value="$wrecks and not $busy and not $recent">
+            <set_value name="$status" exact="'awaiting engineer reconstruction, no active build observed'"/>
+          </do_if>
+        </do_else>
+        <do_if value="$full == $total and $total gt 0 and $status == 'detected'">
+          <set_value name="Controller.$completed.{$st}" exact="true"/>
+          <do_if value="not Controller.$reports.{$st}?"><return/></do_if>
+          <set_value name="$status" exact="'verified complete'"/>
+        </do_if>
+        <do_elseif value="$status == 'detected' and Controller.$completed.{$st}?">
+          <set_value name="$status" exact="'defer previously complete, possible battle damage'"/>
+        </do_elseif>
+        <do_elseif value="$status == 'detected' and Controller.$jobs.{$st}? and not Controller.$jobs.{$st}.$absence?">
+          <!-- A disappeared task must also be absent on a later, idle audit. -->
+          <set_value name="Controller.$jobs.{$st}.$absence" exact="true"/>
+          <set_value name="$status" exact="'job absent, awaiting second idle audit'"/>
+        </do_elseif>
+        <do_elseif value="$status == 'detected' and $targets.count and $st.engineer.exists and $st.defencenpc.exists and not $wrecks and not $recent and not $busy">
+          <!-- Recheck in the same action block. Only touch a sequence, never a physical object. -->
+          <do_if value="not $st.isoperational or $st.owner != $owner or $st.sector != $sector or $sector.owner != faction.player or global.$SovInvitedFactions.{$sector} != $owner or $st.hasplannedconstruction or $bs.builds.queued.count or $bs.builds.inprogress.count or $seq == null or $seq.count != $current.count"><return/></do_if>
+          <do_all exact="$seq.count" counter="$j">
+            <do_if value="$seq.{$j}.id != $current.{$j}.id or $seq.{$j}.macro != $current.{$j}.macro or ($targets.indexof.{$j} and $seq.{$j}.loadout != null and $seq.{$j}.loadout.wares.count)"><return/></do_if>
+          </do_all>
+          <create_loadout result="$hapan">
+            <groups>
+              <shields macro="shield_m_cec500x_02_macro" group="group05" exact="4"/>
+              <shields macro="shield_m_cec500x_02_macro" group="pd" exact="2"/>
+              <turrets macro="turret_l_station_orange_macro" group="group05" exact="2"/>
+              <turrets macro="turret_m_quadlaser_orange_02_macro" group="pd" exact="4"/>
+            </groups>
+          </create_loadout>
+          <!-- X4 selects compatible wares for this faction on each actual plan entry. -->
+          <generate_loadout sequence="$seq" result="$native" level="1.0" variation="0" faction="$owner" flags="ammo units drones" invertflags="true"/>
+          <set_value name="$fits" exact="table[]"/>
+          <do_for_each name="$idx" in="$targets">
+            <set_value name="$fit" exact="null"/>
+            <do_if value="$owner == faction.hapes and [macro.defence_arg_tube_01_macro,macro.defence_arg_disc_01_macro].indexof.{$seq.{$idx}.macro}">
+              <set_value name="$fit" exact="$hapan"/>
+            </do_if>
+            <do_elseif value="$native != null and $native.count == $seq.count">
+              <set_value name="$fit" exact="$native.{$idx}"/>
+            </do_elseif>
+            <set_value name="$hasGun" exact="false"/>
+            <set_value name="$hasShield" exact="false"/>
+            <set_value name="$valid" exact="true"/>
+            <do_if value="$fit != null">
+              <do_for_each name="$w" in="$fit.wares.list">
+                <do_if value="$w.objectmacro.isclass.turret or $w.objectmacro.isclass.missileturret"><set_value name="$hasGun" exact="true"/></do_if>
+                <do_elseif value="$w.objectmacro.isclass.shieldgenerator"><set_value name="$hasShield" exact="true"/></do_elseif>
+                <do_else><set_value name="$valid" exact="false"/></do_else>
+              </do_for_each>
+            </do_if>
+            <do_if value="$valid and $hasGun and $hasShield">
+              <set_value name="$fits.{$idx}" exact="$fit"/>
+            </do_if>
+            <do_else>
+              <debug_text filter="error" text="'[Renab] %s %s %s no verified native armament for %s'.[$sector.knownname,$st.idcode,$owner,$seq.{$idx}.macro]"/>
+            </do_else>
+          </do_for_each>
+          <do_if value="$fits.keys.count != $targets.count">
+            <set_value name="$status" exact="'incomplete native loadout, skipped'"/>
+          </do_if>
+          <do_elseif value="$dry">
+            <set_value name="$status" exact="'detected, diagnostic only'"/>
+          </do_elseif>
+          <do_else>
+            <do_for_each name="$idx" in="$targets">
+              <apply_loadout sequence="$seq" index="$idx" loadout="$fits.{$idx}"/>
+            </do_for_each>
+            <add_build_to_expand_station object="$bs" buildobject="$st" constructionplan="$seq" result="$job"/>
+            <set_value name="Controller.$jobs.{$st}" exact="table[$build=$job, $time=player.age]"/>
+            <set_value name="$status" exact="if $job then 'requested job ' + $job else 'request failed'"/>
+          </do_else>
+        </do_elseif>
+        <do_elseif value="$status == 'detected'">
+          <set_value name="$status" exact="'no supported defence modules'"/>
+        </do_elseif>
+        <set_value name="$msg" exact="'[Renab] %s %s %s engineer=%s defence=%s wrecks=%s turrets=%s shields=%s candidate modules=%s status=%s'.[$sector.knownname,$st.idcode,$owner,$st.engineer.exists,$st.defencenpc.exists,$wrecks,$guns,$shields,$targets.count,$status]"/>
+        <do_if value="not Controller.$reports.{$st}? or Controller.$reports.{$st} != $msg">
+          <set_value name="Controller.$reports.{$st}" exact="$msg"/>
+          <debug_text filter="error" text="$msg"/>
+          <write_to_logbook category="upkeep" title="'Sovereignty Defence'" text="$msg"/>
+        </do_if>
+      </actions>
+    </library>
+  </cues>
+</mdscript>

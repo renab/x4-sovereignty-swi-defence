@@ -1,0 +1,11 @@
+<diff>
+  <!-- 1.11. Select the layout only on the existing spawn, without altering pending state. -->
+  <replace sel="/mdscript[@name='SectorSovereignty_AcquireSector']/cues/cue[@name='InviteCheckLoop']/actions/do_if/do_all/do_if[@value='player.age ge $pending.$spawnTime']/create_station[@name='$newStation'][@constructionplan='$pending.$constructionPlan'][@state='componentstate.operational']/@constructionplan">if global.$RenabPlans? and global.$RenabPlans.{$pending.$faction}? then global.$RenabPlans.{$pending.$faction} else $pending.$constructionPlan</replace>
+  <add sel="/mdscript[@name='SectorSovereignty_AcquireSector']/cues/cue[@name='InviteCheckLoop']/actions/do_if/do_all/do_if[@value='player.age ge $pending.$spawnTime']/do_if[@value='$newStation.exists']/set_value[@name='global.$SovInvitedFactions.{$sector}'][@exact='$pending.$faction']" pos="after">
+    <do_if value="not global.$RenabInvitations?">
+      <set_value name="global.$RenabInvitations" exact="table[]"/>
+    </do_if>
+    <set_value name="global.$RenabInvitations.{$sector}" exact="table[$station=$newStation, $owner=$pending.$faction, $sector=$sector, $plan=(if global.$RenabPlans? and global.$RenabPlans.{$pending.$faction}? then global.$RenabPlans.{$pending.$faction} else $pending.$constructionPlan), $sourcePlan=$pending.$constructionPlan, $after=player.age + 60s]"/>
+    <set_value name="global.$RenabWake" exact="player.age + 60s"/>
+  </add>
+</diff>
